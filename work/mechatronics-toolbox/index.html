@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mechatronics lab reference build · Abdullah Mustafa</title>
+<meta name="description" content="As a Lab Support Guide I help run a mechatronics lab section and work on the materials future students will use. Before students built the rotation project">
+<meta property="og:title" content="Mechatronics lab reference build · Abdullah Mustafa">
+<meta property="og:description" content="As a Lab Support Guide I help run a mechatronics lab section and work on the materials future students will use. Before students built the rotation project">
+<meta property="og:image" content="/assets/og.jpg">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+
+</head>
+<body>
+<div class="sheet"><div class="zones-top" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div><div class="zones-left" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span></div>
+<div class="inner">
+<header class="top"><a class="brand" href="/"><b>Abdullah Mustafa</b><span>Mechanical Engineering, Georgia Tech</span></a><nav class="main"><a href="/#work" aria-current="page">Work</a><a href="/about/">About</a><a href="mailto:amustafa40@gatech.edu">Contact</a></nav></header>
+<main>
+<p class="label" style="margin-top:34px">AM-005 · ME 2853 Mechatronics (pilot of COE 2030)</p><h1>Mechatronics lab reference build</h1>
+<div class="tb"><div><div class="label">Dwg no.</div><div class="v no">AM-005 · Rev A</div></div><div><div class="label">Context</div><div class="v">ME 2853 Mechatronics (pilot of COE 2030)</div></div><div><div class="label">Dates</div><div class="v">August 2026 to now</div></div><div><div class="label">Role</div><div class="v">Lab Support Guide</div></div><div class="wide"><div class="label">Team</div><div class="v">With Dr. Jonathan Gaines and the course staff</div></div><div class="wide"><div class="label">Tools</div><div class="v">Arduino Nano, servo, capacitive touch, ultrasonic sensor, I2C LCD</div></div></div>
+<p class="lead">As a Lab Support Guide I help run a mechatronics lab section and work on the materials future students will use. Before students built the rotation project, I built the reference toolbox myself: an Arduino Nano box with a servo-driven lid that opens and closes from a capacitive touch pad, an ultrasonic sensor that checks whether the hammer is inside, and an LCD.</p>
+<div class="callouts"><div><b>1 character</b><span>the bug I found in the course answer key</span></div></div>
+<h2><span class="n">01</span>The bug</h2><ul class="plain"><li>The distributed answer key closed the lid with if (angle = 0). A single equals sign assigns 0 on every pass, so the lid slams shut in one step and the open flag never clears, which means it can never reopen. I changed it to a comparison and documented why in the code.</li><li>I also tuned the servo&#x27;s pulse range to get the lid&#x27;s full travel, and stopped the LCD flicker by redrawing only when the reading changes.</li></ul>
+<h2><span class="n">02</span>Every week</h2><p>Facilitating the Tuesday and Thursday labs, grading lab work, and course development and planning with the staff.</p>
+<pre class="code"><code>// answer key: assigns 0, so the lid can never reopen
+if (angle = 0) { lid_open = 0; }
+
+// fixed: compares
+if (angle == 0) { lid_open = 0; }</code></pre>
+<nav class="pager"><a href="/work/snake-robot/">&larr; AM-004 Swimming snake robot</a><a href="/work/built-for-myself/">AM-006 Things I built for myself &rarr;</a></nav>
+</main>
+<footer class="tb"><div><div class="label">Drawn by</div><div class="v">A. Mustafa</div></div><div><div class="label">Contact</div><div class="v"><a href="mailto:amustafa40@gatech.edu">amustafa40@gatech.edu</a></div></div><div><div class="label">LinkedIn</div><div class="v"><a href="https://www.linkedin.com/in/amustafa2">in/amustafa2</a></div></div><div><div class="label">Sheet</div><div class="v mono">6 of 10 · 2026-10</div></div></footer>
+</div></div>
+<dialog class="lb"><img alt=""><div class="bar"><span class="cap"></span><span><button data-prev>Prev</button> <button data-next>Next</button> <button data-close>Close</button></span></div></dialog>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>
